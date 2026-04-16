@@ -1,0 +1,42 @@
+name: teva_mobile
+description: "A new Flutter project."
+publish_to: 'none' 
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^0.13.6
+  provider: ^6.0.5
+  image_picker: ^1.0.7
+  intl: ^0.19.0
+  shared_preferences: ^2.2.2
+
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_markdown: ^0.6.18
+  flutter_launcher_icons: ^0.13.1
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "#ffffff"
+  adaptive_icon_foreground: "assets/logo.png"
+
+flutter:
+
+  uses-material-design: true
+  assets:
+    - assets/logo.png
+    - assets/google_logo.png
+    - assets/edu_icon.png
+    - assets/ketentuan.md
