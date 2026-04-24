@@ -16,7 +16,7 @@ class SuccessPage extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                /// ICON CEKLIS
+                // ICON CEKLIS
                 Container(
                   width: 90,
                   height: 90,
@@ -29,7 +29,7 @@ class SuccessPage extends StatelessWidget {
 
                 const SizedBox(height: 24),
 
-                /// TITLE
+                // TITLE
                 const Text(
                   "Pendaftaran Berhasil",
                   style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
@@ -37,7 +37,7 @@ class SuccessPage extends StatelessWidget {
 
                 const SizedBox(height: 16),
 
-                /// DESKRIPSI
+                // DESKRIPSI
                 const Text(
                   "Mohon tunggu konfirmasi dari admin kami.\n"
                   "Jika pendaftaran diterima,\n"
@@ -52,7 +52,7 @@ class SuccessPage extends StatelessWidget {
 
                 const SizedBox(height: 40),
 
-                /// BUTTON
+                // BUTTON
                 SizedBox(
                   width: double.infinity,
                   height: 50,

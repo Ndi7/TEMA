@@ -61,7 +61,7 @@ class AuthService {
     }
   }
 
-  // ================= GET USER (FIX YANG TADI MERAH) =================
+  // ================= GET USER =================
   static Future<UserModel?> getUser(int id) async {
     try {
       final response = await http.get(
@@ -82,7 +82,7 @@ class AuthService {
     }
   }
 
-  // ================= UPDATE PROFILE (NO IMAGE) =================
+  // ================= UPDATE PROFILE =================
   static Future<bool> updateProfile({
     required int id,
     required String name,
@@ -138,7 +138,7 @@ class AuthService {
       request.fields['phone'] = phone;
       request.fields['address'] = address;
 
-      // ✅ upload image
+      // upload image
       if (image != null) {
         request.files.add(
           await http.MultipartFile.fromPath('photo', image.path),
@@ -154,7 +154,7 @@ class AuthService {
       if (response.statusCode == 200 || response.statusCode == 201) {
         final data = jsonDecode(responseBody);
 
-        // 🔥 INI PENTING
+        // INI PENTING
         return data;
       }
 

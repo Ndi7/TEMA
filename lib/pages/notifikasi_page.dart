@@ -20,7 +20,7 @@ class _NotifikasiPageState extends State<NotifikasiPage> {
     getNotifikasi();
   }
 
-  // 🔥 AMBIL DATA NOTIF DARI DATABASE
+  // AMBIL DATA NOTIF DARI DATABASE
   Future<void> getNotifikasi() async {
     final prefs = await SharedPreferences.getInstance();
     final userId = prefs.getInt("user_id");
@@ -38,7 +38,7 @@ class _NotifikasiPageState extends State<NotifikasiPage> {
     });
   }
 
-  // 🔥 MARK AS READ KE DATABASE
+  // MARK AS READ KE DATABASE
   Future<void> markAsRead(int id) async {
     await http.post(
       Uri.parse("https://tevacentre.site/api/notifikasi/read"),
@@ -70,12 +70,10 @@ class _NotifikasiPageState extends State<NotifikasiPage> {
 
                 return GestureDetector(
                   onTap: () async {
-                    // 🔥 UPDATE UI LANGSUNG
                     setState(() {
                       notif["is_read"] = 1;
                     });
 
-                    // 🔥 UPDATE KE DATABASE
                     await markAsRead(notif["id"]);
 
                     print("Klik notif: ${notif['judul']}");
@@ -89,7 +87,6 @@ class _NotifikasiPageState extends State<NotifikasiPage> {
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(14),
 
-                      /// 🔥 BORDER DINAMIS
                       border: Border.all(
                         color: isRead
                             ? Colors.grey.shade300

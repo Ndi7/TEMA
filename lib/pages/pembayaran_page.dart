@@ -259,7 +259,7 @@ class _PembayaranPageState extends State<PembayaranPage> {
           padding: const EdgeInsets.all(20),
           child: ListView(
             children: [
-              /// STEP 1
+              // STEP 1
               if (step == 1) ...[
                 const Text(
                   "Metode Pembayaran",
@@ -275,7 +275,7 @@ class _PembayaranPageState extends State<PembayaranPage> {
                 metodeItem("QRIS", "qris"),
               ],
 
-              /// STEP 2
+              // STEP 2
               if (step == 2) ...[
                 if (metode == 'qris') ...[
                   const Text(
@@ -338,7 +338,7 @@ class _PembayaranPageState extends State<PembayaranPage> {
                 ],
               ],
 
-              /// STEP 3
+              // STEP 3
               if (step == 3) ...[
                 const Text(
                   "Upload Bukti Pembayaran",

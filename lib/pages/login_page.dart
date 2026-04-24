@@ -41,7 +41,6 @@ class _LoginPageState extends State<LoginPage> {
     if (user != null) {
       final prefs = await SharedPreferences.getInstance();
 
-      /// ✅ SIMPAN DATA (TAMBAHAN SAJA, UI TIDAK BERUBAH)
       await prefs.setInt("user_id", user.id);
       await prefs.setString("phone", user.phone ?? "");
       await prefs.setString("address", user.address ?? "");
@@ -57,8 +56,8 @@ class _LoginPageState extends State<LoginPage> {
             userId: user.id,
             userName: user.name,
             email: user.email,
-            phone: user.phone, // ✅ TAMBAH
-            address: user.address, // ✅ TAMBAH
+            phone: user.phone,
+            address: user.address,
           ),
         ),
       );

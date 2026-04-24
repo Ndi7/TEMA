@@ -2,8 +2,8 @@ class UserModel {
   final int id;
   final String name;
   final String email;
-  final String? phone; // ✅ TAMBAH
-  final String? address; // ✅ TAMBAH
+  final String? phone;
+  final String? address;
   final String? photo;
 
   UserModel({
@@ -20,9 +20,9 @@ class UserModel {
       id: json['id'],
       name: json['name'],
       email: json['email'],
-      phone: json['phone'], // ✅ TAMBAH
-      address: json['address'], // ✅ TAMBAH
-      photo: json['photo'], // ✅ TAMBAH
+      phone: json['phone'],
+      address: json['address'],
+      photo: json['photo'],
     );
   }
 }

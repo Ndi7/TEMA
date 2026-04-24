@@ -33,7 +33,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
 
   bool _isLoading = false;
 
-  // ✅ TAMBAHAN
   File? _image;
   final ImagePicker _picker = ImagePicker();
 
@@ -56,7 +55,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
     super.dispose();
   }
 
-  // ✅ TAMBAHAN: PICK IMAGE
+  // TAMBAHAN: PICK IMAGE
   Future<void> _pickImage() async {
     final picked = await _picker.pickImage(source: ImageSource.gallery);
 
@@ -142,11 +141,11 @@ class _EditProfilePageState extends State<EditProfilePage> {
         padding: const EdgeInsets.all(24),
         child: Column(
           children: [
-            /// AVATAR + CAMERA
+            // AVATAR + CAMERA
             Stack(
               children: [
                 GestureDetector(
-                  onTap: _pickImage, // ✅ TAMBAHAN
+                  onTap: _pickImage,
                   child: CircleAvatar(
                     radius: 45,
                     backgroundColor: const Color(0xFFEAEAEA),
@@ -172,7 +171,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   bottom: 0,
                   right: 0,
                   child: GestureDetector(
-                    onTap: _pickImage, // ✅ TAMBAHAN
+                    onTap: _pickImage,
                     child: Container(
                       decoration: const BoxDecoration(
                         color: Colors.blue,

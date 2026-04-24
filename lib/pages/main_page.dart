@@ -38,10 +38,7 @@ class _MainPageState extends State<MainPage> {
       body: IndexedStack(
         index: _currentIndex,
         children: [
-          HomePage(
-            userName: widget.userName,
-            key: ValueKey(_currentIndex), // 🔥 PENTING
-          ),
+          HomePage(userName: widget.userName, key: ValueKey(_currentIndex)),
           const InfoPage(),
           ProfilePage(userId: widget.userId),
         ],

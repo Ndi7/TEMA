@@ -5,7 +5,7 @@ import '../models/kelas_model.dart';
 class KelasService {
   static const String baseUrl = "https://tevacentre.site/api";
 
-  // ✅ FETCH LIST KELAS (punya kamu, tetap)
+  // FETCH LIST KELAS
   static Future<List<KelasModel>> fetchKelas() async {
     final res = await http.get(Uri.parse("$baseUrl/kelas"));
 
@@ -19,7 +19,7 @@ class KelasService {
     }
   }
 
-  // 🔥 FETCH MAPEL BY KELAS
+  // FETCH MAPEL BY KELAS
   static Future<Map<String, List<String>>> fetchMapelByKelas(
     int kelasId,
   ) async {

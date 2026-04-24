@@ -27,7 +27,7 @@ class FormStep3Page extends StatelessWidget {
 
               const SizedBox(height: 12),
 
-              /// TOTAL BIAYA
+              // TOTAL BIAYA
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(14),
@@ -59,7 +59,7 @@ class FormStep3Page extends StatelessWidget {
 
               const SizedBox(height: 10),
 
-              /// FORM
+              // FORM
               Expanded(
                 child: Container(
                   width: double.infinity,
@@ -343,7 +343,7 @@ class _BottomButtonFinalState extends State<BottomButtonFinal> {
                   onPressed: isLoading
                       ? null
                       : () async {
-                          // 🔴 VALIDASI FOTO SAJA
+                          // validasi Peringatan foto
                           if (formData.fotoSiswa == null) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
@@ -358,7 +358,7 @@ class _BottomButtonFinalState extends State<BottomButtonFinal> {
                           });
 
                           try {
-                            /// AMBIL USER ID
+                            // AMBIL USER ID
                             final prefs = await SharedPreferences.getInstance();
                             final userId = prefs.getInt("user_id");
 
@@ -371,7 +371,7 @@ class _BottomButtonFinalState extends State<BottomButtonFinal> {
                               return;
                             }
 
-                            /// BUAT REQUEST
+                            // BUAT REQUEST
                             var request = http.MultipartRequest(
                               "POST",
                               Uri.parse(
@@ -379,7 +379,7 @@ class _BottomButtonFinalState extends State<BottomButtonFinal> {
                               ),
                             );
 
-                            /// TAMBAHKAN USER ID
+                            // TAMBAHKAN USER ID
                             request.fields['user_id'] = userId.toString();
 
                             request.fields['nama'] = formData.nama ?? "";
@@ -414,7 +414,7 @@ class _BottomButtonFinalState extends State<BottomButtonFinal> {
 
                             request.fields['nama_ibu'] = formData.namaIbu ?? "";
 
-                            /// FOTO
+                            // FOTO
                             if (formData.fotoSiswa != null) {
                               request.files.add(
                                 await http.MultipartFile.fromPath(
@@ -424,7 +424,7 @@ class _BottomButtonFinalState extends State<BottomButtonFinal> {
                               );
                             }
 
-                            /// KIRIM
+                            // KIRIM
                             var response = await request.send();
 
                             var responseString = await response.stream

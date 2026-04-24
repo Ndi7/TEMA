@@ -61,7 +61,7 @@ class StatusCard extends StatelessWidget {
     return semua.map((e) => "• $e").join("\n");
   }
 
-  // ✅ TAMBAHAN: STATUS TEXT ATAS
+  // STATUS TEXT ATAS
   String getDisplayStatus() {
     if (paymentStatus == "ditolak") return "DITOLAK";
     if (paymentStatus == "menunggu") return "MENUNGGU";
@@ -69,7 +69,7 @@ class StatusCard extends StatelessWidget {
     return status;
   }
 
-  // ✅ TAMBAHAN: WARNA STATUS
+  // WARNA STATUS
   Color getStatusColor() {
     if (paymentStatus == "ditolak") return Colors.red;
     if (paymentStatus == "menunggu") return Colors.orange;
@@ -149,11 +149,11 @@ class StatusCard extends StatelessWidget {
                   vertical: 6,
                 ),
                 decoration: BoxDecoration(
-                  color: getStatusColor(), // ✅ FIX WARNA
+                  color: getStatusColor(),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
-                  getDisplayStatus(), // ✅ FIX TEXT
+                  getDisplayStatus(),
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 11,
@@ -168,7 +168,7 @@ class StatusCard extends StatelessWidget {
           const Divider(color: Colors.white30),
           const SizedBox(height: 8),
 
-          /// MAPEL + BIAYA (TIDAK DIUBAH)
+          // MAPEL + BIAYA (TIDAK DIUBAH)
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -225,7 +225,7 @@ class StatusCard extends StatelessWidget {
             ],
           ),
 
-          /// TOMBOL
+          // TOMBOL
           if (status == "DITERIMA") ...[
             const SizedBox(height: 14),
 
@@ -240,7 +240,6 @@ class StatusCard extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 12),
                 ),
 
-                // ✅ FIX: bisa klik lagi kalau ditolak
                 onPressed: (paymentStatus == null)
                     ? () {
                         Navigator.push(

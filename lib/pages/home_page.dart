@@ -21,7 +21,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   List pendaftar = [];
-  List notifList = []; // 🔥 TAMBAHAN
+  List notifList = [];
   bool isLoading = true;
   String? errorMessage;
   String? userPhoto;
@@ -77,7 +77,7 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
-  // 🔥 TAMBAHAN: AMBIL NOTIF DARI DATABASE
+  // NOTIF DARI DATABASE
   Future<void> getNotifikasi() async {
     final prefs = await SharedPreferences.getInstance();
     final userId = prefs.getInt("user_id");
@@ -113,13 +113,13 @@ class _HomePageState extends State<HomePage> {
     super.initState();
     getUserData();
     getPendaftar();
-    getNotifikasi(); // 🔥 TAMBAHAN
+    getNotifikasi();
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    getUserData(); // 🔥 AUTO REFRESH FOTO
+    getUserData(); // REFRESH FOTO
   }
 
   @override
@@ -169,7 +169,7 @@ class _HomePageState extends State<HomePage> {
                       ],
                     ),
 
-                    // 🔔 NOTIF
+                    // NOTIF
                     GestureDetector(
                       onTap: () async {
                         await Navigator.push(
@@ -202,7 +202,7 @@ class _HomePageState extends State<HomePage> {
                           ),
                         );
 
-                        // 🔥 REFRESH NOTIF SETELAH KEMBALI
+                        // REFRESH NOTIF SETELAH KEMBALI
                         getNotifikasi();
                       },
                       child: Stack(
@@ -266,7 +266,7 @@ class _HomePageState extends State<HomePage> {
               child: RefreshIndicator(
                 onRefresh: () async {
                   await getPendaftar();
-                  await getNotifikasi(); // 🔥 biar sinkron
+                  await getNotifikasi();
                 },
                 child: ListView(
                   physics: const AlwaysScrollableScrollPhysics(),
@@ -363,10 +363,7 @@ class _HomePageState extends State<HomePage> {
                             return SlideTransition(
                               position:
                                   Tween(
-                                    begin: const Offset(
-                                      0,
-                                      1,
-                                    ), // 🔥 dari bawah (beda dari notif)
+                                    begin: const Offset(0, 1),
                                     end: Offset.zero,
                                   ).animate(
                                     CurvedAnimation(
@@ -393,7 +390,6 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  // 🔥 FIX: sekarang dari database notif
   int getJumlahNotif() {
     return notifList.where((n) => n['is_read'] == 0).length;
   }

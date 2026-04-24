@@ -22,7 +22,7 @@ class _ProfilePageState extends State<ProfilePage> {
     _userFuture = AuthService.getUser(widget.userId);
   }
 
-  /// LOGOUT
+  // LOGOUT
   Future<void> _logout(BuildContext context) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove("user_id");
@@ -34,7 +34,7 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
-  /// KONFIRMASI LOGOUT
+  // KONFIRMASI LOGOUT
   void _confirmLogout(BuildContext context) {
     showDialog(
       context: context,
@@ -88,7 +88,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
                 const SizedBox(height: 35),
 
-                /// AVATAR
+                // AVATAR
                 CircleAvatar(
                   radius: 50,
                   backgroundColor: const Color(0xFFEAEAEA),
@@ -105,7 +105,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
                 const SizedBox(height: 18),
 
-                /// NAMA
+                // NAMA
                 Text(
                   user.name ?? "",
                   style: const TextStyle(
@@ -116,7 +116,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
                 const SizedBox(height: 6),
 
-                /// EMAIL
+                // EMAIL
                 Text(
                   user.email ?? "",
                   style: const TextStyle(fontSize: 14, color: Colors.grey),
@@ -124,7 +124,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
                 const SizedBox(height: 40),
 
-                /// MENU
+                // MENU
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Container(
@@ -134,7 +134,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     ),
                     child: Column(
                       children: [
-                        /// EDIT PROFILE
+                        // EDIT PROFILE
                         ListTile(
                           leading: const Icon(Icons.edit_outlined),
                           title: const Text(
@@ -157,7 +157,7 @@ class _ProfilePageState extends State<ProfilePage> {
                               ),
                             );
 
-                            /// 🔥 REFRESH DATA SETELAH EDIT
+                            // REFRESH DATA SETELAH EDIT
                             if (result != null) {
                               setState(() {
                                 _userFuture = AuthService.getUser(
@@ -170,7 +170,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
                         const Divider(height: 1),
 
-                        /// LOGOUT
+                        // LOGOUT
                         ListTile(
                           leading: const Icon(Icons.logout),
                           title: const Text(
