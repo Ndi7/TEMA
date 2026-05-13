@@ -11,6 +11,7 @@ class FormPendaftaranPage extends StatefulWidget {
 }
 
 class _FormPendaftaranPageState extends State<FormPendaftaranPage> {
+  // Controller untuk mengambil input dari setiap field
   final namaController = TextEditingController();
   final hpOrtuController = TextEditingController();
   final hpSiswaController = TextEditingController();
@@ -18,8 +19,10 @@ class _FormPendaftaranPageState extends State<FormPendaftaranPage> {
   final tglController = TextEditingController();
   final sekolahController = TextEditingController();
 
+  // Model untuk menyimpan sementara data form
   final formData = FormPendaftaranModel();
 
+  // FocusNode untuk mengatur perpindahan input
   final focusNama = FocusNode();
   final focusHpOrtu = FocusNode();
   final focusHpSiswa = FocusNode();
@@ -27,6 +30,7 @@ class _FormPendaftaranPageState extends State<FormPendaftaranPage> {
   final focusTgl = FocusNode();
   final focusSekolah = FocusNode();
 
+  // Membersihkan controller dan focus node agar tidak memory leak
   @override
   void dispose() {
     namaController.dispose();
@@ -157,10 +161,12 @@ class _FormPendaftaranPageState extends State<FormPendaftaranPage> {
                         icon: Icons.calendar_month_outlined,
                         focusNode: focusTgl,
                         readOnly: true,
+
+                        // Menampilkan date picker untuk memilih tanggal lahir
                         onTap: () async {
                           DateTime? picked = await showDatePicker(
                             context: context,
-                            initialDate: DateTime(2010),
+                            initialDate: DateTime(2026),
                             firstDate: DateTime(1990),
                             lastDate: DateTime.now(),
                           );
@@ -240,7 +246,7 @@ class _FormPendaftaranPageState extends State<FormPendaftaranPage> {
                                 ),
                               ),
                               onPressed: () {
-                                // 🔥 VALIDASI
+                                // Validasi semua field wajib diisi
                                 if (namaController.text.isEmpty ||
                                     hpOrtuController.text.isEmpty ||
                                     hpSiswaController.text.isEmpty ||
@@ -257,7 +263,7 @@ class _FormPendaftaranPageState extends State<FormPendaftaranPage> {
                                   return; // ❗ stop lanjut
                                 }
 
-                                // ✅ kalau lolos
+                                // Simpan data ke model agar bisa dikirim ke step berikutnya
                                 formData.nama = namaController.text;
                                 formData.hpOrangtua = hpOrtuController.text;
                                 formData.hpSiswa = hpSiswaController.text;
@@ -265,6 +271,7 @@ class _FormPendaftaranPageState extends State<FormPendaftaranPage> {
                                 formData.tanggalLahir = tglController.text;
                                 formData.sekolah = sekolahController.text;
 
+                                // Navigasi ke step berikutnya sambil membawa data
                                 Navigator.push(
                                   context,
                                   PageRouteBuilder(

@@ -24,13 +24,22 @@ dev_dependencies:
   flutter_lints: ^5.0.0
   flutter_markdown: ^0.6.18
   flutter_launcher_icons: ^0.13.1
+  flutter_native_splash: ^2.4.0
 
 flutter_launcher_icons:
   android: true
   ios: false
-  image_path: "assets/icon/icon.png"
+  image_path: "assets/icon/logostart.png"
   adaptive_icon_background: "#ffffff"
-  adaptive_icon_foreground: "assets/logo.png"
+  adaptive_icon_foreground: "assets/icon/logostart.png"
+
+flutter_native_splash:
+  color: "#ffffff"
+  image: assets/logo.png
+
+  android_12:
+    image: assets/logo.png
+    color: "#ffffff"
 
 flutter:
 

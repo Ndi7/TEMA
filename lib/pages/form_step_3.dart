@@ -8,6 +8,7 @@ import 'success_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class FormStep3Page extends StatelessWidget {
+  // Menerima semua data dari step sebelumnya
   final FormPendaftaranModel formData;
 
   const FormStep3Page({super.key, required this.formData});
@@ -46,6 +47,7 @@ class FormStep3Page extends StatelessWidget {
                       ),
                     ),
                     Text(
+                      // Menampilkan total biaya yang sudah dihitung sebelumnya
                       "Rp ${formData.totalHarga} / bulan",
                       style: const TextStyle(
                         fontSize: 16,
@@ -79,6 +81,8 @@ class FormStep3Page extends StatelessWidget {
 
                       FamilyRow(
                         label: "Ayah",
+
+                        // Menyimpan input langsung ke model
                         onChanged: (value) {
                           formData.namaAyah = value;
                         },
@@ -251,6 +255,7 @@ class _UploadBoxState extends State<UploadBox> {
         imageFile = file;
       });
 
+      // Simpan file ke model
       widget.formData.fotoSiswa = file;
     }
   }
@@ -371,7 +376,7 @@ class _BottomButtonFinalState extends State<BottomButtonFinal> {
                               return;
                             }
 
-                            // BUAT REQUEST
+                            // BUAT REQUEST mengirim data teks dan file sekaligus
                             var request = http.MultipartRequest(
                               "POST",
                               Uri.parse(

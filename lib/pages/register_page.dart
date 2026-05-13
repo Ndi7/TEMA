@@ -10,12 +10,14 @@ class RegisterPage extends StatefulWidget {
 }
 
 class _RegisterPageState extends State<RegisterPage> {
+  // Controller untuk mengambil input dari user
   final _usernameController = TextEditingController();
   final _emailController = TextEditingController();
   final _notelponController = TextEditingController();
   final _passwordController = TextEditingController();
   final _passwordcheckController = TextEditingController();
 
+  // Membersihkan controller agar tidak terjadi memory leak
   @override
   void dispose() {
     _usernameController.dispose();
@@ -26,25 +28,31 @@ class _RegisterPageState extends State<RegisterPage> {
     super.dispose();
   }
 
+  // Fungsi utama untuk proses registrasi
   void _register() async {
+    // Validasi: semua field wajib diisi
     if (_usernameController.text.isEmpty ||
         _emailController.text.isEmpty ||
         _notelponController.text.isEmpty ||
         _passwordController.text.isEmpty ||
         _passwordcheckController.text.isEmpty) {
+      // Tampilkan pesan jika ada field kosong
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(const SnackBar(content: Text('Harap isi semua kolom')));
       return;
     }
 
+    // Validasi: password dan konfirmasi password harus sama
     if (_passwordController.text != _passwordcheckController.text) {
+      // Tampilkan pesan jika tidak cocok
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Konfirmasi password tidak cocok')),
       );
       return;
     }
 
+    // Kirim data ke API melalui AuthService
     final success = await AuthService.register(
       _usernameController.text.trim(),
       _emailController.text.trim(),
@@ -52,12 +60,16 @@ class _RegisterPageState extends State<RegisterPage> {
       _passwordController.text.trim(),
     );
 
+    // Pastikan widget masih aktif sebelum lanjut
     if (!mounted) return;
 
     if (success) {
+      // Jika registrasi berhasil
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(const SnackBar(content: Text('Register Berhasil')));
+
+      // Kembali ke halaman login
       Navigator.pop(context);
     } else {
       ScaffoldMessenger.of(
@@ -78,11 +90,14 @@ class _RegisterPageState extends State<RegisterPage> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  // Judul halaman
                   const Text(
                     "Daftar Akun",
                     style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 30),
+
+                  // Input nama pengguna
                   TextField(
                     controller: _usernameController,
                     decoration: const InputDecoration(
@@ -91,6 +106,8 @@ class _RegisterPageState extends State<RegisterPage> {
                     ),
                   ),
                   const SizedBox(height: 16),
+
+                  // Input email
                   TextField(
                     controller: _emailController,
                     decoration: const InputDecoration(
@@ -99,6 +116,8 @@ class _RegisterPageState extends State<RegisterPage> {
                     ),
                   ),
                   const SizedBox(height: 16),
+
+                  // Input nomor telepon
                   TextField(
                     controller: _notelponController,
                     decoration: const InputDecoration(
@@ -107,6 +126,8 @@ class _RegisterPageState extends State<RegisterPage> {
                     ),
                   ),
                   const SizedBox(height: 16),
+
+                  // input password
                   TextField(
                     controller: _passwordController,
                     obscureText: true,
@@ -116,6 +137,8 @@ class _RegisterPageState extends State<RegisterPage> {
                     ),
                   ),
                   const SizedBox(height: 16),
+
+                  // input konfirmasi password
                   TextField(
                     controller: _passwordcheckController,
                     obscureText: true,
@@ -125,6 +148,8 @@ class _RegisterPageState extends State<RegisterPage> {
                     ),
                   ),
                   const SizedBox(height: 24),
+
+                  // Tombol untuk submit registrasi
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(

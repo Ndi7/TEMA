@@ -17,21 +17,29 @@ class FormStep2Page extends StatefulWidget {
 }
 
 class _FormStep2PageState extends State<FormStep2Page> {
+  // Menyimpan kelas yang dipilih user
   KelasModel? selectedKelas;
 
+  // Menyimpan data kelas dari API
   List<KelasModel> kelasList = [];
+
+  // Loading indicator untuk kelas & mapel
   bool isLoadingKelas = true;
   bool isLoadingMapel = false;
 
+  // List mapel berdasarkan kategori
   List<Map<String, dynamic>> mapelWajib = [];
   List<Map<String, dynamic>> mapelReguler = [];
   List<Map<String, dynamic>> mapelEkskul = [];
 
+  // List mapel yang dipilih user
   List<Map<String, dynamic>> selectedReguler = [];
   List<Map<String, dynamic>> selectedEkskul = [];
 
+  // Total harga yang dihitung otomatis
   int totalHarga = 0;
 
+  // Controller untuk input alamat
   final TextEditingController alamatController = TextEditingController();
 
   final formatRupiah = NumberFormat.currency(
@@ -343,6 +351,38 @@ class _FormStep2PageState extends State<FormStep2Page> {
                           items: mapelWajib
                               .map((e) => e['nama'].toString())
                               .toList(),
+                        ),
+
+                      if (!isLoadingMapel &&
+                          mapelWajib.isEmpty &&
+                          mapelReguler.isEmpty &&
+                          mapelEkskul.isEmpty)
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: Colors.red.shade50,
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(color: Colors.red.shade200),
+                          ),
+                          child: const Row(
+                            children: [
+                              Icon(
+                                Icons.warning_amber_rounded,
+                                color: Colors.red,
+                              ),
+                              SizedBox(width: 10),
+                              Expanded(
+                                child: Text(
+                                  "Semua kuota kelas ini sudah penuh",
+                                  style: TextStyle(
+                                    color: Colors.red,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
 
                       const SizedBox(height: 20),
